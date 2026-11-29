@@ -236,7 +236,7 @@ services:
         condition: service_healthy
         
   eegfaktura-admin-backend:
-    image: ghcr.io/eegfaktura/eeg-registration-backend:v1.3.0
+    image: ghcr.io/eegfaktura/eeg-registration-backend:v1.4.0
     hostname: eegfaktura-admin-backend
     command: /opt/docker/bin/eegfaktura-registration
     environment:
