@@ -58,6 +58,13 @@
 	    import energystore
 	}
 
+	# Admin-Portal (ab v1.4.0): Werkzeug "Massenaenderung" ruft das backend auf dem Admin-Host auf.
+	# Wie in der Produktion nur /api/bulkchange, nicht das ganze /api.
+	handle /api/bulkchange/* {
+	    uri strip_prefix /api
+	    reverse_proxy http://eegfaktura-backend:9080
+	}
+
 	handle_path /* {
 	    reverse_proxy http://eegfaktura-admin-web:8080
 	}
